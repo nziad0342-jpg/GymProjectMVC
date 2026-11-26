@@ -9,6 +9,7 @@ namespace WebApplication2.Entities
         public string Phone { get; set; } = default!;
         public DateOnly DateOfBirth { get; set; }
         public Gender Gender { get; set; }
+
         public Adress Adress { get; set; }= default!;
 
     }

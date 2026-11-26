@@ -4,5 +4,6 @@
     {
          public string Photo { get; set; } = default!;
 
+        public ICollection<MemberShip> MemberShips { get; set; } = default!;
     }
 }
