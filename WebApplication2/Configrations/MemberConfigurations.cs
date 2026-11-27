@@ -6,13 +6,11 @@ namespace WebApplication2.Configrations
 {
     public class MemberConfigurations : GymUserConfigurations<Member>, IEntityTypeConfiguration<Member>
     {
-        public void Configure(EntityTypeBuilder<Member> builder)
+      public void Configure(EntityTypeBuilder<Member> builder)
         {
             builder.Property(M => M.CreatedAt)
-                .HasColumnName("JoinDate")
-                .HasDefaultValueSql("GetDate()");
-            base.Configure(builder);
+                .HasDefaultValueSql("GetDate()")
+                .HasColumnName("JoinDate");
         }
-
     }
 }

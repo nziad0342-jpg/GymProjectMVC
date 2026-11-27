@@ -1,4 +1,5 @@
-﻿using WebApplication2.Entities.Enums;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using WebApplication2.Entities.Enums;
 
 namespace WebApplication2.Entities
 {
@@ -9,7 +10,7 @@ namespace WebApplication2.Entities
         public string Phone { get; set; } = default!;
         public DateOnly DateOfBirth { get; set; }
         public Gender Gender { get; set; }
-
+        [NotMapped]
         public Adress Adress { get; set; }= default!;
 
     }
