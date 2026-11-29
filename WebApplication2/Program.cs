@@ -1,3 +1,9 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using WebApplication2.Contexts;
+using WebApplication2.Repostries.Classes;
+using WebApplication2.Repostries.Interfaces;
+
 namespace WebApplication2
 {
     public class Program
@@ -7,8 +13,17 @@ namespace WebApplication2
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
-
+            builder.Services.AddControllersWithViews(options=>
+            {
+                options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            });
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMemberShipRepository , MemberShipRepository>();
+            builder.Services.AddDbContext<GymDbContext>(options=>
+            {
+                options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);  
+            }); 
+            
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
