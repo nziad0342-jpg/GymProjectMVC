@@ -8,7 +8,16 @@ namespace WebApplication2.Controllers
 {
     public class PlanController : Controller
     {
-        private readonly IPlanRepository planRepo = new PlanRepository();
+        private readonly IPlanRepository _planRepo;
+        private readonly IMemberShipRepository _memberShipRepo;
+
+        public PlanController(IPlanRepository planRepo,
+                              IMemberShipRepository memberShipRepo)
+        {
+           _planRepo = planRepo;
+           _memberShipRepo = memberShipRepo;
+        }
+
         public IActionResult IndexTest()
         {
             return View();
@@ -16,8 +25,26 @@ namespace WebApplication2.Controllers
         [HttpGet]
         public async Task<IActionResult> Index(CancellationToken ct)
         {
-            var plans = await planRepo.GetAllAsync(ct);
+            var plans = await _planRepo.GetAllAsync(ct);
             return View(plans);
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id,CancellationToken ct)
+        {
+            var plan = await _planRepo.GetByIdAsync(id, ct);
+            if(plan is null || !plan.IsActive)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+            var hascurrentmemberships = await _memberShipRepo.AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now, ct);
+
+            if (hascurrentmemberships)
+            {
+                RedirectToAction(nameof(Index));
+            }
+            return View(plan);
         }
     }
 }
