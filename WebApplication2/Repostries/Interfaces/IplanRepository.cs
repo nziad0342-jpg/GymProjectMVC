@@ -6,5 +6,6 @@ namespace WebApplication2.Repostries.Interfaces
     {
         Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default);
         Task<Plan?> GetByIdAsync(int id,CancellationToken ct= default); 
+        Task<int> UpdateAsync(CancellationToken ct = default );
     }
 }
