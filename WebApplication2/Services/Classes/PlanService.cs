@@ -53,6 +53,22 @@ namespace WebApplication2.Services.Classes
             return viewModel;
         }
 
+        public async Task<bool> ToggleActvationAsync(int id, CancellationToken ct = default)
+        {
+            var plan = await _planRepo.GetByIdAsync(id, ct);
+            if(plan is null)
+                return false;
+
+            var hasCurrentMemberShips = await _memberShipRepo.AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now, ct);
+            if (hasCurrentMemberShips)
+                return false;
+
+            plan.IsActive = !plan.IsActive;
+            plan.UpdatedAt = DateTime.Now;
+
+            return await _planRepo.UpdateAsync(ct) > 0;
+        }
+
         public async Task<bool> UpdatePlanAsync(int id, UpdatedPlanViewModel updatedPlan, CancellationToken ct = default)
         {
 

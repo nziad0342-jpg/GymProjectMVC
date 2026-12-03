@@ -61,6 +61,17 @@ namespace WebApplication2.Controllers
             TempData["SuccessMessage"] = "Plan updated successfully";
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpPost]
+        public async Task<IActionResult> ToggleStatus(int id, CancellationToken ct = default)
+        {
+            var result = await _planService.ToggleActvationAsync(id, ct);
+            if (result)
+                TempData["successMessage"] = "Plan Status Changed";
+            else
+                TempData["ErrorMessage"] = "Failed to change plan";
+            return RedirectToAction(nameof(Index));
+        }
     }
     
 }
