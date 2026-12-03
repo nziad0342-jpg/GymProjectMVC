@@ -27,7 +27,8 @@ namespace WebApplication2
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository , MemberShipRepository>();
             builder.Services.AddScoped<IPlanService, PlanService>();
-            
+            builder.Services.AddScoped<IMemberRepository,MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberSevice>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
