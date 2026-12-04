@@ -11,12 +11,15 @@ namespace WebApplication2.Services.Classes
     public class MemberSevice : IMemberService
     {
         private readonly IMemberRepository _memberRepo;
+        private readonly IMemberShipRepository _memberShipRepos;
         private readonly IMapper _mapper;
 
         public MemberSevice(IMemberRepository memberRepo,
+                            IMemberShipRepository memberShipRepos,
                             IMapper mapper)
         {
             _memberRepo = memberRepo;
+            _memberShipRepos = memberShipRepos;
             _mapper = mapper;
         }
 
@@ -35,6 +38,18 @@ namespace WebApplication2.Services.Classes
             var member = _mapper.Map<Member>(model);
             var result = await _memberRepo.AddAsync(member, ct);
             return result > 0;
+        }
+
+        public async Task<bool> DeleteMemberAsync(int id, CancellationToken ct = default)
+        {
+            var member = await _memberRepo.FirstOrDefaultAsync(M => M.Id == id, true, ct);
+            if (member is null)
+                return false;
+            var hasCurrentMemberships = await _memberShipRepos.AnyAsync(Mb => Mb.MemberId == id && Mb.EndDate > DateTime.Now, ct);
+            if (hasCurrentMemberships)
+                return false;
+            return await _memberRepo.DeleteAsync(member, ct) > 0;
+
         }
 
         public async Task<IEnumerable<MemberViewModel>> GetAllMemberAsync(CancellationToken ct = default)

@@ -26,6 +26,12 @@ namespace WebApplication2.Repostries.Classes
             return await _dbContext.Members.AnyAsync(predicate, ct);
         }
 
+        public async Task<int> DeleteAsync(Member member, CancellationToken ct = default)
+        {
+            _dbContext.Members.Remove(member);
+            return await _dbContext.SaveChangesAsync(ct);
+        }
+
         public async Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> predicate, bool tracking = false, CancellationToken ct = default)
         {
             return await (tracking ? _dbContext.Members.FirstOrDefaultAsync(predicate, ct) : _dbContext.Members.AsNoTracking().FirstOrDefaultAsync(predicate, ct));
