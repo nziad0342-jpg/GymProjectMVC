@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication2.Contexts;
+using WebApplication2.Profiles;
 using WebApplication2.Repostries.Classes;
 using WebApplication2.Repostries.Interfaces;
 using WebApplication2.Services.Classes;
@@ -29,6 +30,10 @@ namespace WebApplication2
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberRepository,MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberSevice>();
+            builder.Services.AddAutoMapper(config =>
+            {
+                config.AddProfile(new MappingProfile());
+            });
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
