@@ -55,6 +55,21 @@ namespace WebApplication2.Controllers
                 return RedirectToAction(nameof(Index));
             }
             return View(member);
-        } 
+        }
+        [HttpPost]
+        public async Task<IActionResult> Edit([FromRoute]int id, UpdateMemberViewModel model, CancellationToken ct)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+            var result = await _memberService.UpdateMemberAsync(id, model, ct);
+            if (!result)
+            {
+                ModelState.AddModelError("", "A member with this email or phone exist");
+                return View(model);
+            }
+            TempData["SuccessMessage"] = "Member Update Successfully";
+            return RedirectToAction(nameof(Index));
+
+        }
     }
 }

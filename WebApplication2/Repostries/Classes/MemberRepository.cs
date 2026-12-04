@@ -8,43 +8,48 @@ namespace WebApplication2.Repostries.Classes
 {
     public class MemberRepository : IMemberRepository
     {
-        private readonly GymDbContext _dpContext;
+        private readonly GymDbContext _dbContext;
 
         public MemberRepository(GymDbContext dpContext)
         {
-            _dpContext = dpContext;
+            _dbContext = dpContext;
         }
 
         public async Task<int> AddAsync(Member member, CancellationToken ct = default)
         {
-            _dpContext.Members.Add(member);
-            return await _dpContext.SaveChangesAsync(ct);
+            _dbContext.Members.Add(member);
+            return await _dbContext.SaveChangesAsync(ct);
         }
 
         public async Task<bool> AnyAsync(Expression<Func<Member, bool>> predicate, CancellationToken ct = default)
         {
-            return await _dpContext.Members.AnyAsync(predicate, ct);
+            return await _dbContext.Members.AnyAsync(predicate, ct);
         }
 
         public async Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> predicate, bool tracking = false, CancellationToken ct = default)
         {
-            return await (tracking ? _dpContext.Members.FirstOrDefaultAsync(predicate, ct) : _dpContext.Members.AsNoTracking().FirstOrDefaultAsync(predicate, ct));
+            return await (tracking ? _dbContext.Members.FirstOrDefaultAsync(predicate, ct) : _dbContext.Members.AsNoTracking().FirstOrDefaultAsync(predicate, ct));
         }
 
         public async Task<IEnumerable<Member>> GetAllAsync(CancellationToken ct = default)
         {
-            return await _dpContext.Members.AsNoTracking().ToListAsync(ct);
+            return await _dbContext.Members.AsNoTracking().ToListAsync(ct);
         }
 
         public async Task<Member?> GetMemberWithMemberAsync(int id, CancellationToken ct = default)
         {
-           return await _dpContext.Members.AsNoTracking()
+           return await _dbContext.Members.AsNoTracking()
                                            .Include(M=>M.MemberShips
                                                           .OrderByDescending(Mb=>Mb.StartDate)
                                                           .Take(1))
                                            .ThenInclude(Mb=>Mb.Plan)
                                            .FirstOrDefaultAsync(Mb=>Mb.Id== id, ct);
   
+        }
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            return await _dbContext.SaveChangesAsync(ct);
         }
     }
 }

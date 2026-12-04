@@ -25,7 +25,16 @@ namespace WebApplication2.Services.Classes
            var IsOldEnough = model.DateOfBirth <= DateOnly.FromDateTime(DateTime.Now);
             if (IsOldEnough)
                 return false;
-            return IsOldEnough ;
+
+            var IsPhoneExists = await _memberRepo.AnyAsync(M => M.Phone == model.Phone, ct);
+            if (IsPhoneExists)
+                return false;
+            var IsEmailExists = await _memberRepo.AnyAsync(M => M.Email == model.Email, ct);
+            if (IsEmailExists)
+                return false;
+            var member = _mapper.Map<Member>(model);
+            var result = await _memberRepo.AddAsync(member, ct);
+            return result > 0;
         }
 
         public async Task<IEnumerable<MemberViewModel>> GetAllMemberAsync(CancellationToken ct = default)
@@ -70,6 +79,24 @@ namespace WebApplication2.Services.Classes
         {
             var member = await _memberRepo.FirstOrDefaultAsync(M => M.Id == id, false, ct);
             return member is null ? null : _mapper.Map<UpdateMemberViewModel>(member);
+        }
+
+        public async Task<bool> UpdateMemberAsync(int id, UpdateMemberViewModel model, CancellationToken ct = default)
+        {
+           var member = await _memberRepo.FirstOrDefaultAsync(M => M.Id == id, true, ct);
+            if (member is null)
+                return false;
+
+            var IsPhoneExists = await _memberRepo.AnyAsync(M => M.Phone == model.Phone &&M.Id!=id, ct);
+            if (IsPhoneExists)
+                return false;
+            var IsEmailExists = await _memberRepo.AnyAsync(M => M.Email == model.Email, ct);
+            if (IsEmailExists)
+                return false;
+
+            _mapper.Map<UpdateMemberViewModel, Member>(model, member);
+            var result = await _memberRepo.UpdateAsync(ct);
+            return result > 0;
         }
     }
 }

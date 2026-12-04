@@ -34,8 +34,19 @@ namespace WebApplication2.Profiles
                 }));
             CreateMap<Member, UpdateMemberViewModel>()
                 .ForMember(dest => dest.BuildingNumber, options => options.MapFrom(src => src.Address.BuildingNumber))
-                .ForMember(dest => dest.City, options => options.MapFrom(src => src.Address.City))
-                .ForMember(dest => dest.Street, options => options.MapFrom(src => src.Address.Street));
+                .ForMember(dest => dest.Street, options => options.MapFrom(src => src.Address.Street))
+                .ForMember(dest => dest.City, options => options.MapFrom(src => src.Address.City));
+
+            CreateMap<UpdateMemberViewModel, Member>()
+                .ForMember(dest => dest.Name, options => options.Ignore())
+                .AfterMap((src, dest) =>
+                {
+                    dest.Address.BuildingNumber = src.BuildingNumber;
+                    dest.Address.City = src.City;
+                    dest.Address.Street = src.Street;
+                    dest.UpdatedAt = DateTime.Now;
+                });
         }
+
     }
 }
