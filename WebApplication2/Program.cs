@@ -1,8 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication2.Contexts;
+using WebApplication2.Profiles;
 using WebApplication2.Repostries.Classes;
 using WebApplication2.Repostries.Interfaces;
+using WebApplication2.Services.Classes;
+using WebApplication2.Services.Interfaces;
 
 namespace WebApplication2
 {
@@ -11,19 +14,26 @@ namespace WebApplication2
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
+            
             // Add services to the container.
             builder.Services.AddControllersWithViews(options=>
             {
                 options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
             });
+            builder.Services.AddDbContext<GymDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
+            });
+
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository , MemberShipRepository>();
-            builder.Services.AddDbContext<GymDbContext>(options=>
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberRepository,MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberSevice>();
+            builder.Services.AddAutoMapper(config =>
             {
-                options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);  
-            }); 
-            
+                config.AddProfile(new MappingProfile());
+            });
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
