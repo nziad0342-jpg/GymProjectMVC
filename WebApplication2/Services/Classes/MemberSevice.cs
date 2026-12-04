@@ -20,6 +20,14 @@ namespace WebApplication2.Services.Classes
             _mapper = mapper;
         }
 
+        public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
+        {
+           var IsOldEnough = model.DateOfBirth <= DateOnly.FromDateTime(DateTime.Now);
+            if (IsOldEnough)
+                return false;
+            return IsOldEnough ;
+        }
+
         public async Task<IEnumerable<MemberViewModel>> GetAllMemberAsync(CancellationToken ct = default)
         {
             var members = await _memberRepo.GetAllAsync(ct);
@@ -56,6 +64,12 @@ namespace WebApplication2.Services.Classes
                 MembershipEndDate = member.MemberShips.FirstOrDefault()?.EndDate.ToString()
             };
           */
+        }
+
+        public async Task<UpdateMemberViewModel?> GetMemberToUpdateAsync(int id, CancellationToken ct = default)
+        {
+            var member = await _memberRepo.FirstOrDefaultAsync(M => M.Id == id, false, ct);
+            return member is null ? null : _mapper.Map<UpdateMemberViewModel>(member);
         }
     }
 }

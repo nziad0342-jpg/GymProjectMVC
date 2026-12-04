@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using WebApplication2.Services.Interfaces;
+using WebApplication2.View_Model.Member;
 
 namespace WebApplication2.Controllers
 {
@@ -27,5 +28,33 @@ namespace WebApplication2.Controllers
             }
             return View(result);
         }
+        public IActionResult Create()
+        {
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateMemberViewModel model, CancellationToken ct)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+            var result = await _memberService.CreateMemberAsync(model, ct);
+            if (!result)
+            {
+                ModelState.AddModelError("", "A Member with this email or phone number is already exists");
+                return View(model);
+            }
+            TempData["SuccessMessage"] = "Member Create Successfully";
+            return RedirectToAction(nameof(Index));
+        }
+        public async Task<IActionResult> Edit(int id,CancellationToken ct)
+        {
+            var member = await _memberService.GetMemberToUpdateAsync(id, ct);
+            if(member is null)
+            {
+                TempData["ErrorMessage"] = "Member Not found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(member);
+        } 
     }
 }

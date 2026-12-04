@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 using WebApplication2.Contexts;
 using WebApplication2.Entities;
 using WebApplication2.Repostries.Interfaces;
@@ -12,6 +13,22 @@ namespace WebApplication2.Repostries.Classes
         public MemberRepository(GymDbContext dpContext)
         {
             _dpContext = dpContext;
+        }
+
+        public async Task<int> AddAsync(Member member, CancellationToken ct = default)
+        {
+            _dpContext.Members.Add(member);
+            return await _dpContext.SaveChangesAsync(ct);
+        }
+
+        public async Task<bool> AnyAsync(Expression<Func<Member, bool>> predicate, CancellationToken ct = default)
+        {
+            return await _dpContext.Members.AnyAsync(predicate, ct);
+        }
+
+        public async Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> predicate, bool tracking = false, CancellationToken ct = default)
+        {
+            return await (tracking ? _dpContext.Members.FirstOrDefaultAsync(predicate, ct) : _dpContext.Members.AsNoTracking().FirstOrDefaultAsync(predicate, ct));
         }
 
         public async Task<IEnumerable<Member>> GetAllAsync(CancellationToken ct = default)
