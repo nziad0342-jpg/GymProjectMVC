@@ -11,7 +11,7 @@ namespace WebApplication2
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
             
@@ -35,6 +35,7 @@ namespace WebApplication2
                 config.AddProfile(new MappingProfile());
             });
             var app = builder.Build();
+            await app.MigrateAndSeedAsync();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
