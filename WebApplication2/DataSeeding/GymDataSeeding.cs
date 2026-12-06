@@ -19,7 +19,7 @@ namespace WebApplication2.Data_Seeding
                     if (plans.Count > 0)
                     {
                         dbContext.Plans.AddRange(plans);
-                        logger.LogInformation($"Seedes {plans.Count} plans");
+                        logger.LogInformation($"Seeded {plans.Count} plans");
                     }
                 }
                 if (dbContext.ChangeTracker.HasChanges())
@@ -31,17 +31,15 @@ namespace WebApplication2.Data_Seeding
             }
 
         }
-        private static List<T> LoadDataFromJsonFile<T>(string filename, string foldepath)
+        private static List<T> LoadDataFromJsonFile<T>(string fileName, string folderPath)
         {
-            var filepath = Path.Combine(foldepath, filename);
+            var filePath = Path.Combine(folderPath, fileName);
 
-            if (!File.Exists(filepath))
-            {
-                throw new FileNotFoundException($"Seed data file not found : {filepath}");
+            if (!File.Exists(filePath))
+                throw new FileNotFoundException($"Seed data file not found : {filePath}");
 
-            }
 
-            var data = File.ReadAllText(filepath);
+            var data = File.ReadAllText(filePath);
             var options = new JsonSerializerOptions()
             {
                 PropertyNameCaseInsensitive = true

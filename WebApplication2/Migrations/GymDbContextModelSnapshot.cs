@@ -141,7 +141,7 @@ namespace WebApplication2.Migrations
 
                     b.ToTable("Plans", t =>
                         {
-                            t.HasCheckConstraint("C_k DurationDays", "DurationDays Between 1 And 356");
+                            t.HasCheckConstraint("C_k DurationDays", "DurationDays Between 1 And 365");
                         });
                 });
 
@@ -228,7 +228,7 @@ namespace WebApplication2.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
-                    b.ComplexProperty(typeof(Dictionary<string, object>), "Adress", "WebApplication2.Entities.Trainer.Adress#Adress", b1 =>
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "Address", "WebApplication2.Entities.Trainer.Address#Address", b1 =>
                         {
                             b1.IsRequired();
 
@@ -239,7 +239,7 @@ namespace WebApplication2.Migrations
                                 .IsRequired()
                                 .HasColumnType("nvarchar(max)");
 
-                            b1.Property<string>("Country")
+                            b1.Property<string>("Street")
                                 .IsRequired()
                                 .HasColumnType("nvarchar(max)");
                         });

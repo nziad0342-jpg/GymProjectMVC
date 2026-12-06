@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace WebApplication2.Migrations
 {
     /// <inheritdoc />
-    public partial class IntailCreate : Migration
+    public partial class IntialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -48,7 +48,7 @@ namespace WebApplication2.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Plans", x => x.Id);
-                    table.CheckConstraint("C_k DurationDays", "DurationDays Between 1 And 356");
+                    table.CheckConstraint("C_k DurationDays", "DurationDays Between 1 And 365");
                 });
 
             migrationBuilder.CreateTable(
@@ -58,9 +58,9 @@ namespace WebApplication2.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Specialities = table.Column<int>(type: "int", nullable: false),
-                    Adress_BuildingNumber = table.Column<int>(type: "int", nullable: false),
-                    Adress_City = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Adress_Country = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Address_BuildingNumber = table.Column<int>(type: "int", nullable: false),
+                    Address_City = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Address_Street = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "GetDate()"),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                     Name = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),

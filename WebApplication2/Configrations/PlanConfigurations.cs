@@ -13,7 +13,7 @@ namespace WebApplication2.Configrations
                 .HasDefaultValueSql("GetDate()");
             builder.ToTable(TB =>
             {
-                TB.HasCheckConstraint("C_k DurationDays", "DurationDays Between 1 And 356");
+                TB.HasCheckConstraint("C_k DurationDays", "DurationDays Between 1 And 365");
             });
 
         }

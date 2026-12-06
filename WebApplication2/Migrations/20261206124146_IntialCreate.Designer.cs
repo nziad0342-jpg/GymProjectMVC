@@ -13,8 +13,8 @@ using WebApplication2.Contexts;
 namespace WebApplication2.Migrations
 {
     [DbContext(typeof(GymDbContext))]
-    [Migration("20261127232201_IntailCreate")]
-    partial class IntailCreate
+    [Migration("20261206124146_IntialCreate")]
+    partial class IntialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -144,7 +144,7 @@ namespace WebApplication2.Migrations
 
                     b.ToTable("Plans", t =>
                         {
-                            t.HasCheckConstraint("C_k DurationDays", "DurationDays Between 1 And 356");
+                            t.HasCheckConstraint("C_k DurationDays", "DurationDays Between 1 And 365");
                         });
                 });
 
@@ -231,7 +231,7 @@ namespace WebApplication2.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
-                    b.ComplexProperty(typeof(Dictionary<string, object>), "Adress", "WebApplication2.Entities.Trainer.Adress#Adress", b1 =>
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "Address", "WebApplication2.Entities.Trainer.Address#Address", b1 =>
                         {
                             b1.IsRequired();
 
@@ -242,7 +242,7 @@ namespace WebApplication2.Migrations
                                 .IsRequired()
                                 .HasColumnType("nvarchar(max)");
 
-                            b1.Property<string>("Country")
+                            b1.Property<string>("Street")
                                 .IsRequired()
                                 .HasColumnType("nvarchar(max)");
                         });
