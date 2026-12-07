@@ -10,9 +10,9 @@ namespace WebApplication2.Repostries.Classes
     {
         private readonly GymDbContext _dbContext;
 
-        public MemberRepository(GymDbContext dpContext)
+        public MemberRepository(GymDbContext dbContext)
         {
-            _dbContext = dpContext;
+            _dbContext = dbContext;
         }
 
         public async Task<int> AddAsync(Member member, CancellationToken ct = default)

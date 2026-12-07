@@ -19,7 +19,7 @@ namespace WebApplication2.Configrations
 
             builder.ToTable(TB =>
             {
-                TB.HasCheckConstraint("Ck_Email", "Email like ' _%@_%._%'");
+                TB.HasCheckConstraint("Ck_Email", "Email like '_%@_%._%'");
                 TB.HasCheckConstraint("Ck_Phone", "Len(Phone)=11 And (Phone like '010%' Or Phone like '011%' Or Phone like '012%' Or Phone like '015%')");
             });
             builder.ComplexProperty(U => U.Address);

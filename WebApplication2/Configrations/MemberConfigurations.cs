@@ -8,6 +8,7 @@ namespace WebApplication2.Configrations
     {
       public void Configure(EntityTypeBuilder<Member> builder)
         {
+            base.Configure(builder);
             builder.Property(M => M.CreatedAt)
                 .HasDefaultValueSql("GetDate()")
                 .HasColumnName("JoinDate");

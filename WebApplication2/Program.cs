@@ -30,6 +30,12 @@ namespace WebApplication2
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberRepository,MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberSevice>();
+            builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
+
+            
+                
             builder.Services.AddAutoMapper(config =>
             {
                 config.AddProfile(new MappingProfile());

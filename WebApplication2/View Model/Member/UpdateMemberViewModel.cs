@@ -12,16 +12,10 @@ namespace WebApplication2.View_Model.Member
         [DataType(DataType.EmailAddress)]
         public string Email { get; set; } = null!;
         [Required(ErrorMessage = "Phone is required")]
-        [RegularExpression(@"^(010|011|012|015 )\d{8}$", ErrorMessage = "Phone Number must be 11 nmbers only")]
+        [RegularExpression(@"^(010|011|012|015)\d{8}$", ErrorMessage = "Phone Number must be 11 nmbers only")]
         [DataType(DataType.PhoneNumber)]
         public string Phone { get; set; } = null!;
-        [Required (ErrorMessage = "Date of Birth is required")]
-        [DataType(DataType.Date)]
-        [Display(Name ="Date Of Birth")]
-        public DateOnly DateOfBirth { get; set; }
-        [Required(ErrorMessage = "Gender is required")]
-        [EnumDataType(typeof(Gender),ErrorMessage = "Gender is required")]
-        public Gender Gender { get; set; }
+       
         [Required(ErrorMessage = "Building Number is required")]
         [Range(1,9000,ErrorMessage = "Building Number must be between 1 and 9000")]
         [Display(Name = "Building Number")]

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace WebApplication2.Migrations
 {
     /// <inheritdoc />
-    public partial class IntialCreate : Migration
+    public partial class intialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -18,17 +18,22 @@ namespace WebApplication2.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Photo = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Address_BuildingNumber = table.Column<int>(type: "int", nullable: false),
+                    Address_City = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Address_Street = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     JoinDate = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "GetDate()"),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Phone = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Name = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
+                    Email = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    Phone = table.Column<string>(type: "varchar(11)", maxLength: 11, nullable: false),
                     DateOfBirth = table.Column<DateOnly>(type: "date", nullable: false),
                     Gender = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Members", x => x.Id);
+                    table.CheckConstraint("Ck_Email", "Email like '_%@_%._%'");
+                    table.CheckConstraint("Ck_Phone", "Len(Phone)=11 And (Phone like '010%' Or Phone like '011%' Or Phone like '012%' Or Phone like '015%')");
                 });
 
             migrationBuilder.CreateTable(
@@ -57,6 +62,7 @@ namespace WebApplication2.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
+                    HireDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Specialities = table.Column<int>(type: "int", nullable: false),
                     Address_BuildingNumber = table.Column<int>(type: "int", nullable: false),
                     Address_City = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -72,8 +78,8 @@ namespace WebApplication2.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Trainers", x => x.Id);
-                    table.CheckConstraint("Ck_Email", "Email like ' _%@_%._%'");
-                    table.CheckConstraint("Ck_Phone", "Len(Phone)=11 And (Phone like '010%' Or Phone like '011%' Or Phone like '012%' Or Phone like '015%')");
+                    table.CheckConstraint("Ck_Email1", "Email like '_%@_%._%'");
+                    table.CheckConstraint("Ck_Phone1", "Len(Phone)=11 And (Phone like '010%' Or Phone like '011%' Or Phone like '012%' Or Phone like '015%')");
                 });
 
             migrationBuilder.CreateTable(
@@ -132,6 +138,18 @@ namespace WebApplication2.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Members_Email",
+                table: "Members",
+                column: "Email",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Members_Phone",
+                table: "Members",
+                column: "Phone",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_MemberShips_MemberId",

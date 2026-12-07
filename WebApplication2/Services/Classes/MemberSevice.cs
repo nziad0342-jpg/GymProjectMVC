@@ -25,7 +25,7 @@ namespace WebApplication2.Services.Classes
 
         public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
         {
-           var IsOldEnough = model.DateOfBirth <= DateOnly.FromDateTime(DateTime.Now);
+           var IsOldEnough = model.DateOfBirth > DateOnly.FromDateTime(DateTime.Now);
             if (IsOldEnough)
                 return false;
 
@@ -105,7 +105,7 @@ namespace WebApplication2.Services.Classes
             var IsPhoneExists = await _memberRepo.AnyAsync(M => M.Phone == model.Phone &&M.Id!=id, ct);
             if (IsPhoneExists)
                 return false;
-            var IsEmailExists = await _memberRepo.AnyAsync(M => M.Email == model.Email, ct);
+            var IsEmailExists = await _memberRepo.AnyAsync(M => M.Email == model.Email && M.Id != id, ct);
             if (IsEmailExists)
                 return false;
 
