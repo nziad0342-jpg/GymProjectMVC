@@ -8,10 +8,10 @@ namespace WebApplication2.Services.Classes
     {
 
         private readonly IPlanRepository _planRepo;
-        private readonly IMemberShipRepository _memberShipRepo;
+        private readonly IMemberhsipRepository _memberShipRepo;
 
         public PlanService(IPlanRepository planRepo,
-                              IMemberShipRepository memberShipRepo)
+                              IMemberhsipRepository memberShipRepo)
         {
             _planRepo = planRepo;
             _memberShipRepo = memberShipRepo;
@@ -19,7 +19,7 @@ namespace WebApplication2.Services.Classes
         public async Task<IEnumerable<PlanViewModel>> GetAllPlansAsync(CancellationToken ct = default)
         {
 
-            var plans = await _planRepo.GetAllAsync(ct);
+            var plans = await _planRepo.GetAllAsync(ct:ct);
             var plansViewModel = plans.Select(P => new PlanViewModel()
             {
                 Id = P.Id,

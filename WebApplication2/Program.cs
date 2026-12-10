@@ -28,7 +28,7 @@ namespace WebApplication2
             });
 
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
-            builder.Services.AddScoped<IMemberShipRepository , MemberShipRepository>();
+            builder.Services.AddScoped<IMemberhsipRepository , MemberShipRepository>();
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberRepository,MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberSevice>();
@@ -36,6 +36,7 @@ namespace WebApplication2
             builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            builder.Services.AddScoped<IMembershipService, MembershipService>();
 
 
 

@@ -11,11 +11,11 @@ namespace WebApplication2.Services.Classes
     public class MemberSevice : IMemberService
     {
         private readonly IMemberRepository _memberRepo;
-        private readonly IMemberShipRepository _memberShipRepos;
+        private readonly IMemberhsipRepository _memberShipRepos;
         private readonly IMapper _mapper;
 
         public MemberSevice(IMemberRepository memberRepo,
-                            IMemberShipRepository memberShipRepos,
+                            IMemberhsipRepository memberShipRepos,
                             IMapper mapper)
         {
             _memberRepo = memberRepo;

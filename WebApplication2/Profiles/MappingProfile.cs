@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using WebApplication2.Entities;
 using WebApplication2.View_Model.Member;
+using WebApplication2.View_Model.Memberships;
 using WebApplication2.View_Model.Trainer;
 
 namespace WebApplication2.Profiles
@@ -10,6 +11,7 @@ namespace WebApplication2.Profiles
         public MappingProfile()
         {
             MapMember();
+            MapMembership();
         }
         public void MapMember()
         {
@@ -91,8 +93,17 @@ namespace WebApplication2.Profiles
                  dest.Address.Street = src.Street;
                  dest.UpdatedAt = DateTime.Now;
              });
-        }
 
+            
+        }
+        private void MapMembership()
+        {
+            CreateMap<MemberShip, MembershipViewModel>()
+                .ForMember(dest => dest.PlanName, options => options.MapFrom(src => src.Plan.Name))
+                .ForMember(dest => dest.MemberName, options => options.MapFrom(src => src.Member.Name));
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
+        }
 
     }
 }
