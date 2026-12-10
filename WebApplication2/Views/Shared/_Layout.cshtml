@@ -63,8 +63,10 @@
                     <span class="date-chip"><i class="bi bi-calendar3"></i>@DateTime.Now.ToString("dddd, d MMM yyyy")</span>
                 </div>
             </header>
+
     <div class="container">
         <main role="main" class="pb-3content">
+                    <partial name="_Toasts" />
             @RenderBody()
         </main>
     </div>

@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using WebApplication2.Contexts;
 using WebApplication2.Profiles;
 using WebApplication2.Repostries.Classes;
+using WebApplication2.Repostries.Generic.Classes;
+using WebApplication2.Repostries.Generic.interfaces;
 using WebApplication2.Repostries.Interfaces;
 using WebApplication2.Services.Classes;
 using WebApplication2.Services.Interfaces;
@@ -33,9 +35,10 @@ namespace WebApplication2
             builder.Services.AddScoped<ISessionRepository, SessionRepository>();
             builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
-            
-                
+
+
             builder.Services.AddAutoMapper(config =>
             {
                 config.AddProfile(new MappingProfile());

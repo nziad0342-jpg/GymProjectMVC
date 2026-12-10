@@ -69,7 +69,7 @@ namespace WebApplication2.Services.Classes
 
         public async Task<MemberDetailsViewModel?> GetMemberDetailsAsync(int id, CancellationToken ct = default)
         {
-            var member = await _memberRepo.GetMemberWithMemberAsync(id, ct);
+            var member = await _memberRepo.GetMemberWithMembershipAsync(id, ct);
             if (member is null)
                 return null;
             return _mapper.Map<MemberDetailsViewModel>(member);
