@@ -48,5 +48,15 @@ namespace WebApplication2.Controllers
             await PopulateDropDownList(ct);
             return View(model);
         }
+        [HttpPost]
+        public async Task<IActionResult> Cancel(int memberid, CancellationToken ct)
+        {
+            var result = await _membershipService.CancelMembershipAsync(memberid, ct);
+            if (result)
+                TempData["SuccessMessage"] = "Memership Cancelled Successfully";
+            else
+                TempData["ErrorMessage"] = "Can't Cancel This Membership";
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

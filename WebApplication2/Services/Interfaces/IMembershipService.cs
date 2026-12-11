@@ -8,5 +8,6 @@ namespace WebApplication2.Services.Interfaces
         Task<IEnumerable<PlanSelectListViewModel>> GetPlansForDropDownAsync(CancellationToken ct = default);
         Task<IEnumerable<MemberSelectListViewModel>> GetMembersForDropDownAsync(CancellationToken ct = default);
         Task<bool> CreteMembershipAsnc(CreateMembershipViewModel model, CancellationToken ct = default);
+        Task<bool> CancelMembershipAsync(int memberid, CancellationToken ct = default);
     }
 }

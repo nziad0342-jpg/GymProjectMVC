@@ -24,6 +24,24 @@ namespace WebApplication2.Services.Classes
             _mapper = mapper;
         }
 
+        public async Task<bool> CancelMembershipAsync(int memberid, CancellationToken ct = default)
+        {
+            var membership = await _membershipRepo.FirstOrDefaultAsync(M => M.MemberId == memberid && M.EndDate > DateTime.Now, true, ct);
+            if (membership is null)
+                return false;
+            if (membership.StartDate > DateTime.Now)
+            {
+                return await _membershipRepo.DeleteAsync(membership, ct) > 0;
+
+            }
+            else
+            {
+                membership.EndDate = DateTime.Now;
+                membership.UpdatedAt = DateTime.Now;
+                return await _membershipRepo.UpdateAsync(ct) > 0;
+            }
+        }
+
         public async Task<bool> CreteMembershipAsnc(CreateMembershipViewModel model, CancellationToken ct = default)
         {
             var isMemberExits = await _memberRepo.AnyAsync(M => M.Id == model.MemberId, ct);
