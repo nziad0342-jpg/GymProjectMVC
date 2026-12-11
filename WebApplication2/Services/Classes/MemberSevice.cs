@@ -12,14 +12,18 @@ namespace WebApplication2.Services.Classes
     {
         private readonly IMemberRepository _memberRepo;
         private readonly IMemberhsipRepository _memberShipRepos;
+        private readonly IAttachmentService _attachmentService;
         private readonly IMapper _mapper;
+        private const string PhotoFolder = "MemberPictures";
 
         public MemberSevice(IMemberRepository memberRepo,
                             IMemberhsipRepository memberShipRepos,
+                            IAttachmentService attachmentService,
                             IMapper mapper)
         {
             _memberRepo = memberRepo;
             _memberShipRepos = memberShipRepos;
+            _attachmentService = attachmentService;
             _mapper = mapper;
         }
 
@@ -35,8 +39,18 @@ namespace WebApplication2.Services.Classes
             var IsEmailExists = await _memberRepo.AnyAsync(M => M.Email == model.Email, ct);
             if (IsEmailExists)
                 return false;
+
+            await using var photoStream = model.PhotoFile.OpenReadStream();
+            var photo = await _attachmentService.UploadAsync(photoStream, model.PhotoFile.FileName,PhotoFolder,ct);
+            if (string.IsNullOrEmpty(photo))
+                return false;
+
+
             var member = _mapper.Map<Member>(model);
+            member.Photo = photo;
             var result = await _memberRepo.AddAsync(member, ct);
+            if (result == 0)
+                _attachmentService.Delete(photo, PhotoFolder);
             return result > 0;
         }
 
@@ -48,7 +62,10 @@ namespace WebApplication2.Services.Classes
             var hasCurrentMemberships = await _memberShipRepos.AnyAsync(Mb => Mb.MemberId == id && Mb.EndDate > DateTime.Now, ct);
             if (hasCurrentMemberships)
                 return false;
-            return await _memberRepo.DeleteAsync(member, ct) > 0;
+            var result =  await _memberRepo.DeleteAsync(member, ct) > 0;
+            if (result)
+                _attachmentService.Delete(member.Photo, PhotoFolder);
+            return result;
 
         }
 
@@ -112,6 +129,11 @@ namespace WebApplication2.Services.Classes
             _mapper.Map<UpdateMemberViewModel, Member>(model, member);
             var result = await _memberRepo.UpdateAsync(ct);
             return result > 0;
+        }
+
+        public async Task<string?> GetMemberPhotoAsync(int id, CancellationToken ct = default)
+        {
+            return await _memberRepo.GetPhotoAsync(id, ct);
         }
     }
 }

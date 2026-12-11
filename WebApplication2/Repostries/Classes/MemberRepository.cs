@@ -27,5 +27,12 @@ namespace WebApplication2.Repostries.Classes
   
         }
 
+        public async Task<string?> GetPhotoAsync(int id, CancellationToken ct = default)
+        {
+            return await _dbContext.Members.AsNoTracking()
+                                           .Where(M => M.Id == id)
+                                           .Select(M => M.Photo)
+                                           .FirstOrDefaultAsync(ct);
+        }
     }
 }
