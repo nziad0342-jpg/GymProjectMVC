@@ -38,6 +38,7 @@ namespace WebApplication2
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             builder.Services.AddScoped<IMembershipService, MembershipService>();
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();
+            builder.Services.AddScoped<ISessionService, SessionService>();
 
 
             builder.Services.AddAutoMapper(config =>

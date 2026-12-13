@@ -2,6 +2,7 @@
 using WebApplication2.Entities;
 using WebApplication2.View_Model.Member;
 using WebApplication2.View_Model.Memberships;
+using WebApplication2.View_Model.Sessions;
 using WebApplication2.View_Model.Trainer;
 
 namespace WebApplication2.Profiles
@@ -12,8 +13,9 @@ namespace WebApplication2.Profiles
         {
             MapMember();
             MapMembership();
+            MapSession();
         }
-        public void MapMember()
+        private void MapMember()
         {
             CreateMap<Member, MemberViewModel>()
                 .ForMember(dest => dest.Gender, options => options.MapFrom(src => src.Gender.ToString()));
@@ -103,6 +105,17 @@ namespace WebApplication2.Profiles
                 .ForMember(dest => dest.MemberName, options => options.MapFrom(src => src.Member.Name));
             CreateMap<Member, MemberSelectListViewModel>();
             CreateMap<Plan, PlanSelectListViewModel>();
+        }
+        private void MapSession()
+        {
+            CreateMap<Session, SessionViewModel>()
+                .ForMember(dest => dest.TrainerName, options => options.MapFrom(src => src.Trainer.Name))
+                .ForMember(dest => dest.Description, options => options.MapFrom(src => src.Dscription))
+                .ForMember(dest => dest.Status, options => options.MapFrom(src => src.StartDate > DateTime.Now ? "Upcoming"
+                                                                                : src.EndDate > DateTime.Now ? "Ongoing"
+                                                                                : "Completed"))
+                .ForMember(dest => dest.TimeRangeDisplay, options => options.MapFrom(src => $"{src.StartDate:hh:mm tt} - {src.EndDate:hh:mm tt}"));
+            CreateMap<Trainer, TrainerSelectListViewModel>();
         }
 
     }
