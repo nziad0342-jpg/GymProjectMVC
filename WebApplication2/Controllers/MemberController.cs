@@ -1,15 +1,19 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using WebApplication2.Services.Interfaces;
+using WebApplication2.View_Model.Member;
 
 namespace WebApplication2.Controllers
 {
     public class MemberController : Controller
     {
         private readonly IMemberService _memberService;
+        private readonly IAttachmentService _attachmentService;
 
-        public MemberController(IMemberService memberService)
+        public MemberController(IMemberService memberService,
+                                IAttachmentService attachmentService)
         {
             _memberService = memberService;
+            _attachmentService = attachmentService;
         }
 
         public async Task<IActionResult> Index(CancellationToken ct)
@@ -26,6 +30,81 @@ namespace WebApplication2.Controllers
                 return RedirectToAction(nameof(Index));
             }
             return View(result);
+        }
+        public IActionResult Create()
+        {
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateMemberViewModel model, CancellationToken ct)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+            var result = await _memberService.CreateMemberAsync(model, ct);
+            if (!result)
+            {
+                ModelState.AddModelError("", "A Member with this email or phone number is already exists");
+                return View(model);
+            }
+            TempData["SuccessMessage"] = "Member Create Successfully";
+            return RedirectToAction(nameof(Index));
+        }
+        public async Task<IActionResult> Edit(int id,CancellationToken ct)
+        {
+            var member = await _memberService.GetMemberToUpdateAsync(id, ct);
+            if(member is null)
+            {
+                TempData["ErrorMessage"] = "Member Not found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(member);
+        }
+        [HttpPost]
+        public async Task<IActionResult> Edit([FromRoute]int id, UpdateMemberViewModel model, CancellationToken ct)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+            var result = await _memberService.UpdateMemberAsync(id, model, ct);
+            if (!result)
+            {
+                ModelState.AddModelError("", "A member with this email or phone exist");
+                return View(model);
+            }
+            TempData["SuccessMessage"] = "Member Update Successfully";
+            return RedirectToAction(nameof(Index));
+
+        }
+        public async Task <IActionResult> Delete(int id ,CancellationToken ct)
+        {
+            var member = await _memberService.GetMemberDetailsAsync(id, ct);
+            if(member is null)
+            {
+                TempData["ErrorMessage"] = "Member Not Fount";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(member);
+        }
+        [HttpPost]
+        [ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken ct)
+        {
+            var result = await _memberService.DeleteMemberAsync(id, ct);
+            if (result)
+                TempData["SuccessMessage"] = "Member Dalete Successfully";
+            else
+                TempData["ErrorMessage"] = "Can't Delete this Member";
+            return RedirectToAction(nameof(Index));
+        }
+        public async Task<IActionResult> Picture(int id, CancellationToken ct)
+        {
+            var photo = await _memberService.GetMemberPhotoAsync(id, ct);
+            if (string.IsNullOrEmpty(photo))
+                return NotFound();
+
+            var file = _attachmentService.GetFile(photo, "MemberPictures");
+            if (file is null)
+                return NotFound();
+            return File(file.Value.FileStream, file.Value.ContentType);
         }
     }
 }

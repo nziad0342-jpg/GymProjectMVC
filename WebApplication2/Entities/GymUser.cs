@@ -11,7 +11,7 @@ namespace WebApplication2.Entities
         public DateOnly DateOfBirth { get; set; }
         public Gender Gender { get; set; }
         [NotMapped]
-        public Adress Address { get; set; }= default!;
+        public Address Address { get; set; }= default!;
 
     }
 }

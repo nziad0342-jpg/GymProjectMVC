@@ -42,18 +42,20 @@ namespace WebApplication2.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<int>("Gender")
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar");
 
                     b.Property<string>("Phone")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(11)
+                        .HasColumnType("varchar");
 
                     b.Property<string>("Photo")
                         .IsRequired()
@@ -62,9 +64,36 @@ namespace WebApplication2.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "Address", "WebApplication2.Entities.Member.Address#Address", b1 =>
+                        {
+                            b1.IsRequired();
+
+                            b1.Property<int>("BuildingNumber")
+                                .HasColumnType("int");
+
+                            b1.Property<string>("City")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Street")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+                        });
+
                     b.HasKey("Id");
 
-                    b.ToTable("Members");
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("Phone")
+                        .IsUnique();
+
+                    b.ToTable("Members", t =>
+                        {
+                            t.HasCheckConstraint("Ck_Email", "Email like '_%@_%._%'");
+
+                            t.HasCheckConstraint("Ck_Phone", "Len(Phone)=11 And (Phone like '010%' Or Phone like '011%' Or Phone like '012%' Or Phone like '015%')");
+                        });
                 });
 
             modelBuilder.Entity("WebApplication2.Entities.MemberShip", b =>
@@ -141,7 +170,7 @@ namespace WebApplication2.Migrations
 
                     b.ToTable("Plans", t =>
                         {
-                            t.HasCheckConstraint("C_k DurationDays", "DurationDays Between 1 And 356");
+                            t.HasCheckConstraint("C_k DurationDays", "DurationDays Between 1 And 365");
                         });
                 });
 
@@ -212,6 +241,9 @@ namespace WebApplication2.Migrations
                     b.Property<int>("Gender")
                         .HasColumnType("int");
 
+                    b.Property<DateTime>("HireDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -228,7 +260,7 @@ namespace WebApplication2.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
-                    b.ComplexProperty(typeof(Dictionary<string, object>), "Adress", "WebApplication2.Entities.Trainer.Adress#Adress", b1 =>
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "Address", "WebApplication2.Entities.Trainer.Address#Address", b1 =>
                         {
                             b1.IsRequired();
 
@@ -239,7 +271,7 @@ namespace WebApplication2.Migrations
                                 .IsRequired()
                                 .HasColumnType("nvarchar(max)");
 
-                            b1.Property<string>("Country")
+                            b1.Property<string>("Street")
                                 .IsRequired()
                                 .HasColumnType("nvarchar(max)");
                         });
@@ -254,9 +286,11 @@ namespace WebApplication2.Migrations
 
                     b.ToTable("Trainers", t =>
                         {
-                            t.HasCheckConstraint("Ck_Email", "Email like ' _%@_%._%'");
+                            t.HasCheckConstraint("Ck_Email", "Email like '_%@_%._%'")
+                                .HasName("Ck_Email1");
 
-                            t.HasCheckConstraint("Ck_Phone", "Len(Phone)=11 And (Phone like '010%' Or Phone like '011%' Or Phone like '012%' Or Phone like '015%')");
+                            t.HasCheckConstraint("Ck_Phone", "Len(Phone)=11 And (Phone like '010%' Or Phone like '011%' Or Phone like '012%' Or Phone like '015%')")
+                                .HasName("Ck_Phone1");
                         });
                 });
 

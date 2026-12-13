@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 using WebApplication2.Contexts;
 using WebApplication2.Entities;
 using WebApplication2.Repostries.Interfaces;
@@ -14,8 +15,10 @@ namespace WebApplication2.Repostries.Classes
             _dbContext = dbContext;
         }
 
-        public async Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default)
+        public async Task<IEnumerable<Plan>> GetAllAsync(Expression<Func<Plan, bool>>? predicate = null, CancellationToken ct = default)
         {
+            if(predicate is not null)
+                return await _dbContext.Plans.Where(predicate).AsNoTracking().ToListAsync(ct);
             return await _dbContext.Plans.AsNoTracking().ToListAsync(ct);
         }
 
