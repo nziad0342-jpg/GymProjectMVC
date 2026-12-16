@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using WebApplication2.Models;
@@ -5,6 +6,7 @@ using WebApplication2.Services.Interfaces;
 
 namespace WebApplication2.Controllers
 {
+    [Authorize]
     public class HomeController : Controller
     {
         private readonly IAnalyticsService _analyticsService;
@@ -13,7 +15,7 @@ namespace WebApplication2.Controllers
         {
            _analyticsService = analyticsService;
         }
-
+     
         public async Task<IActionResult> Index(CancellationToken ct)
         {
             var result = await _analyticsService.GetAnalyticsDataAsync(ct);
@@ -24,7 +26,7 @@ namespace WebApplication2.Controllers
         {
             return View();
         }
-
+        [AllowAnonymous]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
