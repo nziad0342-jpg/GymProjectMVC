@@ -24,9 +24,9 @@ namespace WebApplication2.Services.Classes
             _mapper = mapper;
         }
 
-        public async Task<bool> CancelMembershipAsync(int memberid, CancellationToken ct = default)
+        public async Task<bool> CancelMembershipAsync(int id, CancellationToken ct = default)
         {
-            var membership = await _membershipRepo.FirstOrDefaultAsync(M => M.MemberId == memberid && M.EndDate > DateTime.Now, true, ct);
+            var membership = await _membershipRepo.FirstOrDefaultAsync(M => M.Id == id && M.EndDate > DateTime.Now, true, ct);
             if (membership is null)
                 return false;
             if (membership.StartDate > DateTime.Now)

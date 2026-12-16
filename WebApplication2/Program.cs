@@ -39,6 +39,7 @@ namespace WebApplication2
             builder.Services.AddScoped<IMembershipService, MembershipService>();
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();
             builder.Services.AddScoped<ISessionService, SessionService>();
+            builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
 
 
             builder.Services.AddAutoMapper(config =>

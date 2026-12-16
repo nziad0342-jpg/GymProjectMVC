@@ -49,9 +49,9 @@ namespace WebApplication2.Controllers
             return View(model);
         }
         [HttpPost]
-        public async Task<IActionResult> Cancel(int memberid, CancellationToken ct)
+        public async Task<IActionResult> Cancel(int id, CancellationToken ct)
         {
-            var result = await _membershipService.CancelMembershipAsync(memberid, ct);
+            var result = await _membershipService.CancelMembershipAsync(id, ct);
             if (result)
                 TempData["SuccessMessage"] = "Memership Cancelled Successfully";
             else
