@@ -38,12 +38,16 @@ namespace WebApplication2.DataSeeding
                     Email = "nziad0342@gmail.com",
                     PhoneNumber = "01500000000"
                 };
-              var result = await userManager.CreateAsync(superAdmin, "P@ssword");
+
+
+                var result = await userManager.CreateAsync(superAdmin, "P@ssword");
                 if (result.Succeeded)
-                    await userManager.AddToRoleAsync(superAdmin, "Super Admin");
+                    await userManager.AddToRoleAsync(superAdmin, "SuperAdmin");
+
                 result = await userManager.CreateAsync(admin, "P@ssword");
                 if (result.Succeeded)
                     await userManager.AddToRoleAsync(admin, "Admin");
+
                 result = await userManager.CreateAsync(user, "P@ssword");
                 if (result.Succeeded)
                     await userManager.AddToRoleAsync(user, "Admin");

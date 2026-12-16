@@ -11,7 +11,7 @@ namespace WebApplication2
     public static class ProgramExtensions
     {
         public static async Task MigrateAndSeedAsync(this WebApplication app)
-        {
+         {
             using var scope = app.Services.CreateScope();
             var dbContext = scope.ServiceProvider.GetRequiredService<GymDbContext>();
             var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
