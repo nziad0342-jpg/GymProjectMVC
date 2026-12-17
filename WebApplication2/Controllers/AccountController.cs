@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using WebApplication2.Entities.Identity;
+using WebApplication2.Mail_helper;
+using WebApplication2.Services.Interfaces;
 using WebApplication2.View_Model.Accounts;
 
 namespace WebApplication2.Controllers
@@ -10,12 +12,15 @@ namespace WebApplication2.Controllers
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly IMailService _mailService;
 
         public AccountController(UserManager<ApplicationUser> userManager,
-                                 SignInManager<ApplicationUser> signInManager)
+                                 SignInManager<ApplicationUser> signInManager,
+                                 IMailService  mailService)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _mailService = mailService;
         }
 
         public IActionResult Login()
@@ -67,7 +72,17 @@ namespace WebApplication2.Controllers
             {
                
                 var token = await _userManager.GeneratePasswordResetTokenAsync(user);
-                var resetlink = "resetlink";
+                var resetlink = Url.ActionLink("ResetPassword", "Account", new
+                {
+                    email = model.Email,
+                    token
+                });
+                await _mailService.SendMail(new Email()
+                {
+                    To = model.Email,
+                    Subject = "Reset Your Password",
+                    Body = EmailTemplets.ResetPassword(user.FirstName, resetlink!)
+                });
             }
             return RedirectToAction(nameof(CheckYourInBox));
         }

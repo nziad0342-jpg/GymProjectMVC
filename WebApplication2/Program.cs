@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication2.Contexts;
 using WebApplication2.Entities.Identity;
+using WebApplication2.Mail_helper;
 using WebApplication2.Profiles;
 using WebApplication2.Repostries.Classes;
 using WebApplication2.Repostries.Generic.Classes;
@@ -42,6 +43,7 @@ namespace WebApplication2
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();
             builder.Services.AddScoped<ISessionService, SessionService>();
             builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
+            builder.Services.AddScoped<IMailService, MailService>();
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
             {
                 options.User.RequireUniqueEmail = true;
@@ -54,7 +56,7 @@ namespace WebApplication2
             builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
             {
                 options.TokenLifespan = TimeSpan.FromHours(2);
-            })
+            });
 
             builder.Services.ConfigureApplicationCookie(options =>
             {
@@ -63,10 +65,12 @@ namespace WebApplication2
             });
 
 
+
             builder.Services.AddAutoMapper(config =>
             {
                 config.AddProfile(new MappingProfile());
             });
+            builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
             var app = builder.Build();
             await app.MigrateAndSeedAsync();
 
