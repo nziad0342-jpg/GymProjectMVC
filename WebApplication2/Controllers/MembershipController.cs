@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using WebApplication2.Services.Classes;
 using WebApplication2.Services.Interfaces;
@@ -6,6 +7,7 @@ using WebApplication2.View_Model.Memberships;
 
 namespace WebApplication2.Controllers
 {
+    [Authorize]
     public class MembershipController : Controller
     {
         private readonly IMembershipService _membershipService;
@@ -49,9 +51,9 @@ namespace WebApplication2.Controllers
             return View(model);
         }
         [HttpPost]
-        public async Task<IActionResult> Cancel(int memberid, CancellationToken ct)
+        public async Task<IActionResult> Cancel(int id, CancellationToken ct)
         {
-            var result = await _membershipService.CancelMembershipAsync(memberid, ct);
+            var result = await _membershipService.CancelMembershipAsync(id, ct);
             if (result)
                 TempData["SuccessMessage"] = "Memership Cancelled Successfully";
             else
